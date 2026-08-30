@@ -1,17 +1,17 @@
 # EVO-ROBOT
 
-Kendi yeteneklerini ve gecmis deneyimlerini modelleyen, world-model tabanli
-counterfactual reasoning ile cevrimici ogrenen bir embodied agent.
+An embodied agent that models its own capabilities and past experiences,
+learning online through world-model-based counterfactual reasoning.
 
-## Arastirma Sorusu
+## Research Question
 
-Bir embodied agent, kendi yeteneklerini ve gecmis basarisizliklarini modelleyerek
-world-model tabanli counterfactual reasoning ile cevrimici olarak daha guvenli ve
-verimli bir policy ogrenebilir mi?
+Can an embodied agent learn a safer and more efficient policy online by
+modeling its own capabilities and past failures through world-model-based
+counterfactual reasoning?
 
-## Mimari
+## Architecture
 
-sensor (kamera+LiDAR) -> perception (YOLO) -> state
+sensors (camera+LiDAR) -> perception (YOLO) -> state
                                                   |
                             world model <- state + action
                                   |
@@ -21,30 +21,31 @@ sensor (kamera+LiDAR) -> perception (YOLO) -> state
                                   |
                        counterfactual reasoning
 
-## Paketler
+## Packages
 
-- evo_robot_description: Robot URDF modeli, Gazebo launch dosyalari
-- evo_robot_perception: YOLO tabanli nesne tespiti, yapilandirilmis state yayini
+- evo_robot_description: Robot URDF model, Gazebo launch files
+- evo_robot_perception: YOLO-based object detection, structured state publishing
 - evo_robot_worldmodel: Dynamics model, PPO policy, counterfactual reasoning, ablation study
-- evo_robot_memory: Episodic memory, kural-tabanli lesson cikarimi
+- evo_robot_memory: Episodic memory, rule-based lesson extraction
 
-## Sonuclar (ozet)
+## Results (summary)
 
-- Dynamics model: cm-hassasiyetinde state tahmini (test loss: 0.0004)
-- PPO policy: hedefe ulasma goreminde %60-100 arasi success rate (egitim stabilitesine bagli)
-- Ablation study: baseline PPO vs PPO+world-model-augmented observation karsilastirmasi
-- Online adaptation: 30000 timestep boyunca dalgali ama gozlemlenebilir ogrenme egrisi
+- Dynamics model: centimeter-level accuracy in state prediction (test loss: 0.0004)
+- PPO policy: 60-100% success rate on a goal-reaching task (varies with training stability)
+- Ablation study: baseline PPO vs PPO with world-model-augmented observation
+- Online adaptation: a noisy but observable learning curve over 30000 timesteps
 
-## Bilinen Kisitlar
+## Known Limitations
 
-- LiDAR (gpu_lidar) WSL2 render ortaminda sorunlu, kamera+YOLO ile ilerlendi
-- PPO egitim stabilitesi dusuk (bkz. online_adaptation_history.json) - bu bulgu,
-  self-model/memory katmanlarinin neden gerekli oldugunu ampirik olarak destekliyor
-- Sim-to-real henuz yapilmadi (bkz. SIM_TO_REAL.md)
+- LiDAR (gpu_lidar) is unreliable in the WSL2 rendering environment; camera+YOLO
+  was used instead
+- PPO training stability is low (see online_adaptation_history.json); this finding
+  empirically supports the need for the self-model/memory layers
+- Sim-to-real transfer has not been done yet (see SIM_TO_REAL.md)
 
-## Kurulum
+## Setup
 
-Ubuntu 22.04 + ROS2 Humble + Gazebo Fortress gerektirir.
+Requires Ubuntu 22.04 + ROS2 Humble + Gazebo Fortress.
 
     cd evo_robot_ws
     colcon build
