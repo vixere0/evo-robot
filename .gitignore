@@ -8,3 +8,5 @@ __pycache__/
 experience_log.jsonl
 episodic_memory.jsonl
 online_adaptation_history.json
+eval_logs/
+best_model/

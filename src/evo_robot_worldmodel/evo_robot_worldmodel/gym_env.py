@@ -16,7 +16,8 @@ class EvoRobotEnv(gym.Env):
         self.action_space = spaces.Box(low=-1.0, high=1.0, shape=(2,), dtype=np.float32)
         self.observation_space = spaces.Box(low=-np.inf, high=np.inf, shape=(8,), dtype=np.float32)
 
-        rclpy.init(args=None)
+        if not rclpy.ok():
+            rclpy.init(args=None)
         self.node = Node('gym_env_node')
         self.cmd_pub = self.node.create_publisher(Twist, '/cmd_vel', 10)
         self.latest_odom = None
