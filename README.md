@@ -30,10 +30,12 @@ sensors (camera+LiDAR) -> perception (YOLO) -> state
 
 ## Results (summary)
 
+![Learning Curve](learning_curve.png)
 - Dynamics model: centimeter-level accuracy in state prediction (test loss: 0.0004)
 - PPO policy: 60-100% success rate on a goal-reaching task (varies with training stability)
 - Ablation study: baseline PPO vs PPO with world-model-augmented observation
 - Online adaptation: a noisy but observable learning curve over 30000 timesteps
+  
 
 ## Known Limitations
  - LiDAR (gpu_lidar) requires the ogre2 render engine, which crashes in this
