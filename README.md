@@ -36,9 +36,12 @@ sensors (camera+LiDAR) -> perception (YOLO) -> state
 - Online adaptation: a noisy but observable learning curve over 30000 timesteps
 
 ## Known Limitations
-
-- LiDAR (gpu_lidar) is unreliable in the WSL2 rendering environment; camera+YOLO
-  was used instead
+ - LiDAR (gpu_lidar) requires the ogre2 render engine, which crashes in this
+  WSL2 + D3D12 environment (Ogre::UnimplementedException, verified even in
+  headless mode); the classic ogre engine avoids the crash but silently
+  returns a fixed fallback range instead of real ray-casting. This is a
+  WSL2-specific platform limitation, confirmed not to affect camera+YOLO.
+  Camera-based perception was used instead.
 - PPO training stability is low (see online_adaptation_history.json); this finding
   empirically supports the need for the self-model/memory layers
 - Sim-to-real transfer has not been done yet (see SIM_TO_REAL.md)
